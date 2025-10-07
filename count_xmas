@@ -1,0 +1,48 @@
+WORD = "XMAS"
+L = len(WORD)
+
+# Example grid (can be modified as needed)
+data = [
+    "MMMSXXMASM",
+    "MSAMXMSMSA",
+    "AMXSXMAAMM",
+    "MSAMASMSMX",
+    "XMASAMXAMM",
+    "XXAMMXXAMA",
+    "SMSMSASXSS",
+    "SAXAMASAAA",
+    "MAMMMXMMMM",
+    "MXMXAXMASX",
+]
+
+# Normalize grid
+grid = [list(line.strip().upper()) for line in data if line.strip()]
+R, C = len(grid), len(grid[0]) if grid else 0
+
+# 8 directions: (dr, dc)
+dirs = [(-1,-1), (-1,0), (-1,1), (0,-1), (0,1), (1,-1), (1,0), (1,1)]
+
+def count_word(grid, word):
+    R, C = len(grid), len(grid[0])
+    count = 0
+    for r in range(R):
+        for c in range(C):
+            if grid[r][c] != word[0]:
+                continue
+            for dr, dc in dirs:
+                rr, cc = r, c
+                i = 0
+                while i < len(word):
+                    # check bounds
+                    if not (0 <= rr < R and 0 <= cc < C):
+                        break
+                    if grid[rr][cc] != word[i]:
+                        break
+                    rr += dr
+                    cc += dc
+                    i += 1
+                if i == len(word):
+                    count += 1
+    return count
+
+print(count_word(grid, WORD))
